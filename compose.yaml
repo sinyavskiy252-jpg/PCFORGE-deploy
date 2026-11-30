@@ -1,5 +1,6 @@
 services:
   pcforge:
+    image: ghcr.io/sinyavskiy252-jpg/pcforge-site:latest
     build:
       context: ..
       dockerfile: PCFORGE-deploy/Dockerfile
@@ -17,3 +18,11 @@ services:
     volumes:
       - ./certs:/etc/nginx/certs:ro
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -q -O /dev/null https://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
